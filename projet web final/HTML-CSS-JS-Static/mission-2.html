@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mission 2 - Interface Low-Code | SAE 1.04</title>
+    <link href="style.css" rel="stylesheet">
+    <link href="missions.css" rel="stylesheet">
+</head>
+<body>
+    <header class="navbar">
+        <div class="container nav-container">
+            <div class="logo">
+                <span class="logo-icon">📊</span>
+                <span class="logo-text">KDou Analytics</span>
+            </div>
+            <nav class="nav-links">
+                <a href="index.html" class="nav-link">Accueil</a>
+                <a href="mission-1.html" class="nav-link">Mission 1</a>
+                <a href="mission-2.html" class="nav-link active">Mission 2</a>
+                <a href="mission-3.html" class="nav-link">Mission 3</a>
+                <a href="conclusion.html" class="nav-link">Conclusion</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="mission-content">
+        <section class="mission-hero">
+            <div class="container">
+                <div class="mission-badge">Mission 2</div>
+                <h1 class="mission-title fade-up">Exploitation avec Access</h1>
+                <p class="mission-subtitle fade-up delay-1">Interface low-code et requêtes SQL basiques</p>
+            </div>
+        </section>
+
+        <section class="content-section">
+            <div class="container">
+                <div class="content-card">
+                    <h2>Contexte</h2>
+                    <p>
+                        La deuxième mission consistait à exploiter la base de données KDou avec Microsoft Access, 
+                        un SGBD offrant une interface low-code facilitant la création de requêtes SQL. Cette étape 
+                        nous a permis d'apprendre à interroger efficacement la base de données pour en extraire 
+                        des informations pertinentes.
+                    </p>
+                </div>
+
+                <div class="content-card">
+                    <h2>Requête A : Contact spécifique</h2>
+                    <p><strong>Objectif :</strong> Trouver toutes les données du fournisseur dont le contact est Jean-Guy Lauzon</p>
+                    
+                    <div class="sql-block">
+                        <pre><code><span class="sql-keyword">SELECT</span> *
+<span class="sql-keyword">FROM</span> <span class="sql-table">Fournisseur</span>
+<span class="sql-keyword">WHERE</span> Contact=<span class="sql-string">'Jean-Guy Lauzon'</span></code></pre>
+                    </div>
+                    
+                    <p><strong>Explication :</strong> On sélectionne toutes les données de la table Fournisseur avec une condition sur le contact "Jean-Guy Lauzon".</p>
+                </div>
+
+                <div class="content-card">
+                    <h2>Requête B : Clients parisiens</h2>
+                    <p><strong>Objectif :</strong> Lister tous les clients de Paris triés par société</p>
+                    
+                    <div class="sql-block">
+                        <pre><code><span class="sql-keyword">SELECT</span> *
+<span class="sql-keyword">FROM</span> <span class="sql-table">Clientele</span>
+<span class="sql-keyword">WHERE</span> Ville = <span class="sql-string">'Paris'</span>
+<span class="sql-keyword">ORDER BY</span> Societe;</code></pre>
+                    </div>
+                    
+                    <p><strong>Explication :</strong> Sélection de tous les clients situés à Paris avec un tri alphabétique par nom de société.</p>
+                </div>
+
+                <div class="content-card">
+                    <h2>Requête C : Produits américains économiques</h2>
+                    <p><strong>Objectif :</strong> Trouver les produits américains coûtant moins de 25€</p>
+                    
+                    <div class="sql-block">
+                        <pre><code><span class="sql-keyword">SELECT</span> Produit.NomProd, Produit.CoutAchat, 
+       Fournisseur.Contact, Fournisseur.Ville
+<span class="sql-keyword">FROM</span> <span class="sql-table">Produit</span> <span class="sql-keyword">INNER JOIN</span> <span class="sql-table">Fournisseur</span>
+  <span class="sql-keyword">ON</span> Produit.NoFour = Fournisseur.NoFour
+<span class="sql-keyword">WHERE</span> (Pays=<span class="sql-string">'ETAT-UNIS'</span> <span class="sql-keyword">OR</span> Pays=<span class="sql-string">'USA'</span> <span class="sql-keyword">OR</span> Pays=<span class="sql-string">'U.S.A.'</span>) 
+  <span class="sql-keyword">AND</span> CoutAchat < 25</code></pre>
+                    </div>
+                    
+                    <p><strong>Explication :</strong> Jointure entre Produit et Fournisseur avec filtrage sur plusieurs variantes du nom "USA" pour gérer les incohérences.</p>
+                </div>
+
+                <div class="content-card">
+                    <h2>Requête D : Viandes et poissons onéreux</h2>
+                    <p><strong>Objectif :</strong> Identifier les produits de viandes ou poissons coûtant plus de 50€</p>
+                    
+                    <div class="sql-block">
+                        <pre><code><span class="sql-keyword">SELECT</span> Produit.NomProd, Produit.CoutAchat, 
+       Fournisseur.Contact, Fournisseur.Ville, Fournisseur.Pays
+<span class="sql-keyword">FROM</span> (<span class="sql-table">Produit</span> <span class="sql-keyword">INNER JOIN</span> <span class="sql-table">Fournisseur</span> 
+       <span class="sql-keyword">ON</span> Produit.NoFour = Fournisseur.NoFour) 
+     <span class="sql-keyword">INNER JOIN</span> <span class="sql-table">Categorie</span> 
+       <span class="sql-keyword">ON</span> Produit.CodeCateg = Categorie.CodeCateg
+<span class="sql-keyword">WHERE</span> (NomCateg=<span class="sql-string">'Viandes'</span> <span class="sql-keyword">OR</span> NomCateg=<span class="sql-string">'Poissons'</span>) 
+  <span class="sql-keyword">AND</span> CoutAchat > 50</code></pre>
+                    </div>
+                    
+                    <p><strong>Explication :</strong> Utilisation de 3 tables avec double jointure pour croiser produits, fournisseurs et catégories.</p>
+                </div>
+
+                <div class="content-card">
+                    <h2>Requête G : Clients sans commandes</h2>
+                    <p><strong>Objectif :</strong> Identifier les clients n'ayant jamais passé de commande</p>
+                    
+                    <div class="sql-block">
+                        <pre><code><span class="sql-keyword">SELECT DISTINCT</span> Clientele.CodeCli, Societe, MailCli
+<span class="sql-keyword">FROM</span> <span class="sql-table">Clientele</span>
+<span class="sql-keyword">LEFT JOIN</span> <span class="sql-table">Commande</span> 
+  <span class="sql-keyword">ON</span> Clientele.CodeCli = Commande.CodeCli
+<span class="sql-keyword">WHERE</span> [N° commande] <span class="sql-keyword">IS NULL</span>;</code></pre>
+                    </div>
+                    
+                    <p><strong>Explication :</strong> Le LEFT JOIN permet de conserver tous les clients, même ceux sans commande. Le filtre IS NULL identifie ceux sans aucune commande.</p>
+                </div>
+
+                <div class="content-card">
+                    <h2>Requête L : Clients parisiens (paires)</h2>
+                    <p><strong>Objectif :</strong> Lister toutes les paires de clients situés à Paris</p>
+                    
+                    <div class="sql-block">
+                        <pre><code><span class="sql-keyword">SELECT</span> C1.CodeCli, C1.Societe, C1.MailCli,
+       C2.CodeCli, C2.Societe, C2.MailCli
+<span class="sql-keyword">FROM</span> <span class="sql-table">Clientele</span> <span class="sql-keyword">AS</span> C1, <span class="sql-table">Clientele</span> <span class="sql-keyword">AS</span> C2
+<span class="sql-keyword">WHERE</span> C1.Ville = <span class="sql-string">'Paris'</span> 
+  <span class="sql-keyword">AND</span> C2.Ville = <span class="sql-string">'Paris'</span>
+  <span class="sql-keyword">AND</span> C1.CodeCli < C2.CodeCli
+<span class="sql-keyword">ORDER BY</span> C1.Societe, C2.Societe;</code></pre>
+                    </div>
+                    
+                    <p><strong>Explication :</strong> Auto-jointure sur la table Clientele pour créer des paires, avec condition C1.CodeCli < C2.CodeCli pour éviter les doublons.</p>
+                </div>
+
+                <div class="content-card highlight-card">
+                    <h2>Compétences acquises</h2>
+                    <div class="improvements">
+                        <div class="improvement-item">
+                            <span class="improvement-number">✓</span>
+                            <div>
+                                <h3>Jointures SQL</h3>
+                                <p>Maîtrise des INNER JOIN et LEFT JOIN pour croiser les données de plusieurs tables</p>
+                            </div>
+                        </div>
+                        <div class="improvement-item">
+                            <span class="improvement-number">✓</span>
+                            <div>
+                                <h3>Filtres complexes</h3>
+                                <p>Utilisation de conditions multiples avec AND, OR et gestion des valeurs NULL</p>
+                            </div>
+                        </div>
+                        <div class="improvement-item">
+                            <span class="improvement-number">✓</span>
+                            <div>
+                                <h3>Auto-jointures</h3>
+                                <p>Techniques avancées pour comparer des lignes au sein d'une même table</p>
+                            </div>
+                        </div>
+                        <div class="improvement-item">
+                            <span class="improvement-number">✓</span>
+                            <div>
+                                <h3>Gestion des incohérences</h3>
+                                <p>Adaptation des requêtes pour gérer les variations orthographiques dans les données</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <div class="mission-nav">
+            <a href="mission-1.html" class="nav-btn">← Mission 1</a>
+            <a href="mission-3.html" class="nav-btn">Mission 3 →</a>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container footer-content">
+            <div class="footer-section">
+                <h4>SAE 1.04 - 2025</h4>
+                <p>Création d'une base de données</p>
+                <p>BUT Informatique - Université Paris Cité</p>
+            </div>
+            <div class="footer-section">
+                <h4>Navigation</h4>
+                <ul class="footer-links">
+                    <li><a href="index.html">Accueil</a></li>
+                    <li><a href="mission-1.html">Mission 1</a></li>
+                    <li><a href="mission-2.html">Mission 2</a></li>
+                    <li><a href="mission-3.html">Mission 3</a></li>
+                    <li><a href="conclusion.html">Conclusion</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>Équipe</h4>
+                <p>Moussouni • Mosbah • Monthe • Follmer</p>
+                <p class="footer-year">Groupe 105-106</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2025 - Projet académique SAE 1.04</p>
+        </div>
+    </footer>
+</body>
+</html>

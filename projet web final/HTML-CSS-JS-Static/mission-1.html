@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mission 1 - Analyse Excel | SAE 1.04</title>
+    <link href="style.css" rel="stylesheet">
+    <link href="missions.css" rel="stylesheet">
+</head>
+<body>
+    <header class="navbar">
+        <div class="container nav-container">
+            <div class="logo">
+                <span class="logo-icon">📊</span>
+                <span class="logo-text">KDou Analytics</span>
+            </div>
+            <nav class="nav-links">
+                <a href="index.html" class="nav-link">Accueil</a>
+                <a href="mission-1.html" class="nav-link active">Mission 1</a>
+                <a href="mission-2.html" class="nav-link">Mission 2</a>
+                <a href="mission-3.html" class="nav-link">Mission 3</a>
+                <a href="conclusion.html" class="nav-link">Conclusion</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="mission-content">
+        <section class="mission-hero">
+            <div class="container">
+                <div class="mission-badge">Mission 1</div>
+                <h1 class="mission-title fade-up">Analyse des données avec Excel</h1>
+                <p class="mission-subtitle fade-up delay-1">Étude préliminaire et identification des incohérences</p>
+            </div>
+        </section>
+
+        <section class="content-section">
+            <div class="container">
+                <div class="content-card">
+                    <h2>Contexte</h2>
+                    <p>
+                        La première mission consistait à analyser les données brutes de l'entreprise KDou sous forme de fichiers Excel. 
+                        L'objectif était de comprendre la structure des données, d'identifier les relations entre les tables et de 
+                        détecter les éventuelles incohérences ou anomalies.
+                    </p>
+                </div>
+
+                <div class="content-card">
+                    <h2>Structure de la base de données</h2>
+                    <div class="table-responsive">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Table</th>
+                                    <th>Clés primaires</th>
+                                    <th>Clés étrangères</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><strong>Fournisseur</strong></td>
+                                    <td>Fonction, Région</td>
+                                    <td>Contact, ville, adresse, téléphone, pays, code postal, N° fournisseur</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Produit</strong></td>
+                                    <td>Réf produit, N° fournisseur, Nom produit, Quantité par unité, Coût achat, Unités en stock</td>
+                                    <td>Code catégorie</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Catégorie</strong></td>
+                                    <td>Nom catégorie, Description, Coef marge</td>
+                                    <td>Code catégorie</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Clientèle</strong></td>
+                                    <td>Société, MailCli</td>
+                                    <td>Contact, ville, adresse, téléphone, pays, code postal, Code client</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Commande</strong></td>
+                                    <td>Date commande, À livrer avant, Date envoi, Port</td>
+                                    <td>Code client, N° commande</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>DetailCommande</strong></td>
+                                    <td>Quantité, Remise</td>
+                                    <td>N° commande, Réf produit</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <div class="content-card">
+                    <h2>Exemples de requêtes réalisées</h2>
+                    <div class="query-examples">
+                        <div class="query-box">
+                            <h3>Clients parisiens</h3>
+                            <p>Recherche par <code>Ctrl + F</code> : <strong>5 clients</strong> trouvés à Paris</p>
+                        </div>
+                        <div class="query-box">
+                            <h3>Clients d'Île-de-France</h3>
+                            <p>Filtre par code postal : <strong>7 clients</strong> (Paris et Versailles)</p>
+                        </div>
+                        <div class="query-box">
+                            <h3>Fournisseurs européens</h3>
+                            <p>Filtre par pays européens : <strong>16 fournisseurs</strong> identifiés</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="content-card alert-warning">
+                    <h2>Incohérences détectées</h2>
+                    <div class="issues-list">
+                        <div class="issue-item">
+                            <div class="issue-icon">⚠️</div>
+                            <div class="issue-content">
+                                <h3>Variations dans les noms de pays</h3>
+                                <p>Plusieurs écritures pour un même pays : <strong>USA, États-Unis, U.S.A.</strong> ou encore <strong>Nederland, Pays-Bas</strong>. 
+                                Cela complique le tri et peut causer des erreurs d'analyse.</p>
+                            </div>
+                        </div>
+                        <div class="issue-item">
+                            <div class="issue-icon">⚠️</div>
+                            <div class="issue-content">
+                                <h3>Variations dans les noms de villes</h3>
+                                <p>La ville <strong>Besançon</strong> est écrite de deux façons différentes, ce qui peut fausser les résultats de recherche.</p>
+                            </div>
+                        </div>
+                        <div class="issue-item">
+                            <div class="issue-icon">⚠️</div>
+                            <div class="issue-content">
+                                <h3>Incohérences de dates</h3>
+                                <p>Des <strong>dates d'envoi postérieures aux dates de livraison prévues</strong>, indiquant des retards de livraison non gérés.</p>
+                            </div>
+                        </div>
+                        <div class="issue-item">
+                            <div class="issue-icon">⚠️</div>
+                            <div class="issue-content">
+                                <h3>Données manquantes</h3>
+                                <p>Certains noms mentionnés dans l'énoncé n'ont pas pu être trouvés, probablement à cause de problèmes d'orthographe.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="content-card">
+                    <h2>Bilan méthodologique</h2>
+                    <div class="methodology">
+                        <div class="method-card">
+                            <h3>Méthodes utilisées</h3>
+                            <ul>
+                                <li>Recherche par <code>Ctrl + F</code></li>
+                                <li>Filtres par colonne (ville, pays, code postal)</li>
+                                <li>Tri et croisement de données</li>
+                                <li>Vérification manuelle des incohérences</li>
+                            </ul>
+                        </div>
+                        <div class="method-card">
+                            <h3>Difficultés rencontrées</h3>
+                            <ul>
+                                <li>Orthographes multiples pour un même élément</li>
+                                <li>Absence de normalisation des données</li>
+                                <li>Dates illogiques (livraison avant envoi)</li>
+                                <li>Recherche du chemin logique entre les tables</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="content-card highlight-card">
+                    <h2>Propositions d'amélioration</h2>
+                    <div class="improvements">
+                        <div class="improvement-item">
+                            <span class="improvement-number">1</span>
+                            <div>
+                                <h3>Normalisation des données</h3>
+                                <p>Utiliser une seule langue et une seule orthographe pour chaque entité (pays, villes, etc.)</p>
+                            </div>
+                        </div>
+                        <div class="improvement-item">
+                            <span class="improvement-number">2</span>
+                            <div>
+                                <h3>Contrôles de cohérence</h3>
+                                <p>Mettre en place des alertes automatiques pour les dépassements de délai de livraison</p>
+                            </div>
+                        </div>
+                        <div class="improvement-item">
+                            <span class="improvement-number">3</span>
+                            <div>
+                                <h3>Simplification de la saisie</h3>
+                                <p>Éviter les accents et caractères spéciaux pour réduire les erreurs de saisie</p>
+                            </div>
+                        </div>
+                        <div class="improvement-item">
+                            <span class="improvement-number">4</span>
+                            <div>
+                                <h3>Enrichissement des données</h3>
+                                <p>Ajouter une colonne "Montant total" dans DetailCommande pour faciliter les calculs</p>
+                            </div>
+                        </div>
+                        <div class="improvement-item">
+                            <span class="improvement-number">5</span>
+                            <div>
+                                <h3>Migration vers Access</h3>
+                                <p>Utiliser un SGBD plus puissant comme Access pour un meilleur contrôle des données</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <div class="mission-nav">
+            <a href="index.html" class="nav-btn">← Accueil</a>
+            <a href="mission-2.html" class="nav-btn">Mission 2 →</a>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container footer-content">
+            <div class="footer-section">
+                <h4>SAE 1.04 - 2025</h4>
+                <p>Création d'une base de données</p>
+                <p>BUT Informatique - Université Paris Cité</p>
+            </div>
+            <div class="footer-section">
+                <h4>Navigation</h4>
+                <ul class="footer-links">
+                    <li><a href="index.html">Accueil</a></li>
+                    <li><a href="mission-1.html">Mission 1</a></li>
+                    <li><a href="mission-2.html">Mission 2</a></li>
+                    <li><a href="mission-3.html">Mission 3</a></li>
+                    <li><a href="conclusion.html">Conclusion</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>Équipe</h4>
+                <p>Moussouni • Mosbah • Monthe • Follmer</p>
+                <p class="footer-year">Groupe 105-106</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2025 - Projet académique SAE 1.04</p>
+        </div>
+    </footer>
+</body>
+</html>
